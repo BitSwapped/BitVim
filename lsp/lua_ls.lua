@@ -25,15 +25,16 @@ return {
 				callSnippet = "Replace",
 			},
 
-			hint = {
-				enable = true,
-				setType = true,
-				paramName = "All",
-				paramType = true,
-				arrayReturnType = true,
-				await = true,
-				returnType = true,
-			},
+      hint = {
+        enable = true,
+        setType = true,
+        paramName = "All",
+        paramType = true,
+        arrayIndex = "Disable",
+        arrayType = "Disable",
+        await = true,
+        returnType = true,
+      },
 
 			telemetry = {
 				enable = false,
