@@ -97,115 +97,143 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    opts = {
-      options = {
-        theme = "auto",
-        globalstatus = true,
-        icons_enabled = true,
 
-        -- Flat, restrained separators
-        component_separators = {
-          left = "│",
-          right = "│",
-        },
-        section_separators = {
-          left = "",
-          right = "",
-        },
+    -- Prevent statusline flicker during startup.
+    init = function()
+      vim.g.lualine_laststatus = vim.o.laststatus
 
-        disabled_filetypes = {
-          statusline = {
-            "dashboard",
-            "alpha",
-            "ministarter",
-            "lazy",
+      if vim.fn.argc(-1) > 0 then
+        -- Reserve statusline space until Lualine loads.
+        vim.o.statusline = " "
+      else
+        -- Hide the statusline on the starter page.
+        vim.o.laststatus = 0
+      end
+    end,
+
+    opts = function()
+      -- Optimize Lualine's internal require calls.
+      local lualine_require = require("lualine_require")
+      lualine_require.require = require
+
+      -- Restore the user's original statusline setting.
+      vim.o.laststatus = vim.g.lualine_laststatus
+
+      return {
+        options = {
+          theme = "auto",
+          globalstatus = vim.o.laststatus == 3,
+          icons_enabled = true,
+
+          -- Flat, restrained separators.
+          component_separators = {
+            left = "│",
+            right = "│",
           },
-        },
-      },
 
-      sections = {
-        -- Left side
-        lualine_a = {
-          {
-            "mode",
-            fmt = function(str)
-              return str:upper()
-            end,
+          section_separators = {
+            left = "",
+            right = "",
           },
-        },
 
-        lualine_b = {
-          {
-            "branch",
-            icon = "",
-          },
-          "diff",
-          {
-            "diagnostics",
-            sources = { "nvim_diagnostic" },
-            sections = {
-              "error",
-              "warn",
-              "info",
-              "hint",
-            },
-            symbols = {
-              error = " ",
-              warn = " ",
-              info = " ",
-              hint = "󰌵 ",
-            },
-            update_in_insert = false,
-          },
-        },
-
-        lualine_c = {
-          {
-            "filename",
-            path = 1,
-            symbols = {
-              modified = " ●",
-              readonly = " ",
-              unnamed = "[No Name]",
+          -- Disable statusline rendering in special buffers.
+          disabled_filetypes = {
+            statusline = {
+              "dashboard",
+              "alpha",
+              "ministarter",
+              "lazy",
             },
           },
         },
 
-        -- Right side
-        lualine_x = {
-          "filetype",
-        },
+        sections = {
+          -- Left side.
+          lualine_a = {
+            {
+              "mode",
+              fmt = function(str)
+                return str:upper()
+              end,
+            },
+          },
 
-        lualine_y = {
-          "progress",
-        },
+          lualine_b = {
+            {
+              "branch",
+              icon = "",
+            },
+            "diff",
+            {
+              "diagnostics",
+              sources = { "nvim_diagnostic" },
+              sections = {
+                "error",
+                "warn",
+                "info",
+                "hint",
+              },
+              symbols = {
+                error = " ",
+                warn = " ",
+                info = " ",
+                hint = "󰌵 ",
+              },
+              update_in_insert = false,
+            },
+          },
 
-        lualine_z = {
-          "location",
-        },
-      },
+          lualine_c = {
+            {
+              "filename",
+              path = 1,
+              symbols = {
+                modified = " ●",
+                readonly = " ",
+                unnamed = "[No Name]",
+              },
+            },
+          },
 
-      inactive_sections = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {
-          {
-            "filename",
-            path = 1,
+          -- Right side.
+          lualine_x = {
+            "filetype",
+          },
+
+          lualine_y = {
+            "progress",
+          },
+
+          lualine_z = {
+            "location",
           },
         },
-        lualine_x = {
-          "location",
-        },
-        lualine_y = {},
-        lualine_z = {},
-      },
 
-      extensions = {
-        "lazy",
-        "quickfix",
-      },
-    },
+        inactive_sections = {
+          lualine_a = {},
+          lualine_b = {},
+
+          lualine_c = {
+            {
+              "filename",
+              path = 1,
+            },
+          },
+
+          lualine_x = {
+            "location",
+          },
+
+          lualine_y = {},
+          lualine_z = {},
+        },
+
+        extensions = {
+          "lazy",
+          "quickfix",
+        },
+      }
+    end,
   },
 
   -- Bufferline
