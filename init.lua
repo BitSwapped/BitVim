@@ -1,1 +1,3 @@
-print("BitVim")
+--- Bit Vim ---
+
+require("options")
