@@ -40,7 +40,31 @@ require("lazy").setup({
 		lazy = false,
 		version = false,
 	},
-
+	performance = {
+		rtp = { -- Disable unnecessary nvim features to speed up startup.
+			disabled_plugins = {
+				"gzip",
+				"zip",
+				"zipPlugin",
+				"tar",
+				"tarPlugin",
+				"getscript",
+				"getscriptPlugin",
+				"vimball",
+				"vimballPlugin",
+				"2html_plugin",
+				"logiPat",
+				"rrhelper",
+				"spellfile_plugin",
+				"matchit",
+				"netrw",
+				"netrwPlugin",
+				"netrwSettings",
+				"netrwFileHandlers",
+				"tutor",
+			},
+		},
+	},
 	install = {
 		colorscheme = { "catppuccin" },
 	},
