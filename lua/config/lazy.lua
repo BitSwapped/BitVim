@@ -66,7 +66,7 @@ require("lazy").setup({
 		},
 	},
 	install = {
-		colorscheme = { "catppuccin" },
+		colorscheme = { "varium", "catppuccin" },
 	},
 
 	checker = {
