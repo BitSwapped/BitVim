@@ -1,6 +1,6 @@
 -- Bit Vim - Colorscheme Loader --
 
-local colorscheme = "varium"
+local colorscheme = "plumrose"
 
 local ok, err = pcall(vim.cmd.colorscheme, colorscheme)
 
