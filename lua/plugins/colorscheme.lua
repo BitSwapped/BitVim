@@ -1,12 +1,12 @@
 return {
   {
     "BitSwapped/varium.nvim",
-    lazy = true,
+    lazy = false,
     opts = {},
   },
   {
     "folke/tokyonight.nvim",
-    lazy = true,
+    lazy = false,
     opts = {},
   },
   {

@@ -96,7 +96,7 @@ return {
   -- Statusline
   {
     "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
 
     -- Prevent statusline flicker during startup.
     init = function()

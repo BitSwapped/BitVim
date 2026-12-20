@@ -37,5 +37,24 @@ return {
 			autoopen = true, -- open on startup, unless nvim was started with a file or directory
 			evaluate_single = false, -- true would run the action when only one item matches a query
 		})
+
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "LazyVimStarted",
+			once = true,
+			callback = function()
+				local stats = require("lazy").stats()
+				local startup_ms = math.floor(stats.startuptime * 100 + 0.5) / 100
+
+				starter.config.footer = ("⚡ Loaded %d/%d plugins in %.2f ms"):format(
+					stats.loaded,
+					stats.count,
+					startup_ms
+				)
+
+				if vim.bo.filetype == "ministarter" then
+					starter.refresh()
+				end
+			end,
+		})
 	end,
 }
